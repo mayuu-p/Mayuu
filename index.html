@@ -1368,33 +1368,19 @@ nav { position:fixed !important; z-index:1000 !important; }
     }
 
 
-    // Compass-aware asteroid field: every trail follows the same straight-line
-    // direction toward geographic north, relative to the phone's current orientation.
+    // Straight asteroid field: all blue asteroids travel diagonally toward
+    // the top-right corner. No compass or device-orientation sensor is used.
     const ambientBalls = document.getElementById('ambientBalls');
-    let asteroidHeading = 0; // graceful fallback: north is the top of the screen
     let asteroidBalls = [];
     function applyAsteroidHeading() {
       if (!ambientBalls) return;
-      const screenAngle = (window.screen && window.screen.orientation && Number.isFinite(window.screen.orientation.angle))
-        ? window.screen.orientation.angle
-        : (Number.isFinite(window.orientation) ? window.orientation : 0);
-      const angle = -asteroidHeading + screenAngle;
-      const radians = angle * Math.PI / 180;
-      const distance = Math.max(window.innerWidth, window.innerHeight) * 1.8;
-      const moveX = Math.sin(radians) * distance;
-      const moveY = -Math.cos(radians) * distance;
+      const moveX = window.innerWidth * 1.75;
+      const moveY = -window.innerHeight * 1.75;
       asteroidBalls.forEach(ball => {
         ball.style.setProperty('--move-x', moveX.toFixed(1) + 'px');
         ball.style.setProperty('--move-y', moveY.toFixed(1) + 'px');
-        ball.style.setProperty('--angle', angle.toFixed(1) + 'deg');
+        ball.style.setProperty('--angle', '45deg');
       });
-    }
-    function handleAsteroidOrientation(event) {
-      if (typeof event.alpha !== 'number') return;
-      // Prefer absolute compass readings; ignore relative sensor readings when possible.
-      if (event.type === 'deviceorientation' && event.absolute !== true) return;
-      asteroidHeading = ((event.alpha % 360) + 360) % 360;
-      applyAsteroidHeading();
     }
     function buildAmbientBalls() {
       if (!ambientBalls) return;
@@ -1403,7 +1389,7 @@ nav { position:fixed !important; z-index:1000 !important; }
         asteroidBalls = [];
         return;
       }
-      const count = window.innerWidth < 768 ? 42 : 76;
+      const count = window.innerWidth < 768 ? 110 : 190;
       ambientBalls.replaceChildren();
       asteroidBalls = [];
       for (let i = 0; i < count; i++) {
@@ -1413,8 +1399,8 @@ nav { position:fixed !important; z-index:1000 !important; }
         ball.style.setProperty('--y', (Math.random() * 100) + '%');
         ball.style.setProperty('--size', (Math.random() * 4.5 + 4) + 'px');
         ball.style.setProperty('--tail', (Math.random() * 22 + 20) + 'px');
-        ball.style.setProperty('--duration', (Math.random() * 8 + 10) + 's');
-        ball.style.setProperty('--delay', (-Math.random() * 18) + 's');
+        ball.style.setProperty('--duration', (Math.random() * 8 + 12) + 's');
+        ball.style.setProperty('--delay', (-Math.random() * 20) + 's');
         ball.style.setProperty('--alpha', (Math.random() * .22 + .72).toFixed(2));
         ambientBalls.appendChild(ball);
         asteroidBalls.push(ball);
@@ -1422,12 +1408,6 @@ nav { position:fixed !important; z-index:1000 !important; }
       applyAsteroidHeading();
     }
     buildAmbientBalls();
-    window.addEventListener('deviceorientationabsolute', handleAsteroidOrientation, true);
-    window.addEventListener('deviceorientation', handleAsteroidOrientation, true);
-    window.addEventListener('orientationchange', applyAsteroidHeading);
-    if (window.screen && window.screen.orientation) {
-      window.screen.orientation.addEventListener('change', applyAsteroidHeading);
-    }
 
     // Gentle, low-contrast water rings on buttons and interactive cards.
     document.addEventListener('pointerdown', (event) => {
