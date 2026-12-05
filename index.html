@@ -441,7 +441,7 @@
       }
       .hero-grid { gap: 20px; }
       .hero-photo-wrap img { max-width: 600px; }
-      .hero-photo-wrap { margin-top: -45px; }
+      .hero-photo-wrap { margin-top: -80px; }
       .hero-text { padding-top: 60px; }
       .about-grid { gap: 40px; }
       .contact-grid { gap: 28px; max-width: 100%; }
@@ -775,159 +775,304 @@ section,.mobile-section,.desktop-only {
 }
 
 
-/* === STABILITY, CONTRAST AND BACKGROUND PARTICLE FIXES === */
+/* === FINAL STABILITY + READABILITY FIX === */
 html {
   scroll-behavior:smooth;
-  background:transparent !important;
+  scroll-padding-top:92px;
+  background:#e8f2ff;
   overscroll-behavior-y:contain;
 }
 body {
-  background:transparent !important;
-  background-image:none !important;
-  background-attachment:initial !important;
+  background:none !important;
+  background-color:#e8f2ff !important;
   color:#344b63;
+  cursor:auto !important;
   user-select:text !important;
   -webkit-user-select:text !important;
   -webkit-touch-callout:default !important;
+  touch-action:pan-y;
+  min-height:100%;
+  overscroll-behavior-y:contain;
 }
-/* Keep the original fixed gradient as one viewport-sized layer. */
-html::before {
+/* One viewport-anchored background: never attach it to document scrolling. */
+.bg-lights {
   position:fixed !important;
   inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  height:100dvh !important;
-  background-repeat:no-repeat !important;
-  background-size:cover !important;
+  z-index:0 !important;
+  opacity:1 !important;
   pointer-events:none !important;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(178,222,255,.82) 0%,transparent 42%),
+    radial-gradient(ellipse at 88% 20%,rgba(220,213,255,.78) 0%,transparent 40%),
+    radial-gradient(ellipse at 68% 90%,rgba(186,222,255,.78) 0%,transparent 42%),
+    linear-gradient(135deg,#eaf5ff 0%,#dcecff 52%,#e6e4fb 100%);
 }
-/* Fix a cascade bug: .desktop-only was making the desktop footer transparent. */
-footer.desktop-only {
-  display:block;
-  position:relative;
-  z-index:3 !important;
-  background:linear-gradient(135deg,rgba(20,48,91,.98),rgba(29,72,125,.98)) !important;
-  color:rgba(255,255,255,.96) !important;
+.orb,.particles { display:none !important; }
+section,.mobile-section,footer,.mobile-footer { isolation:isolate; }
+#about,#projects,#skills,#contact {
+  background:rgba(255,255,255,.84) !important;
   backdrop-filter:none !important;
   -webkit-backdrop-filter:none !important;
 }
-footer.desktop-only .footer-brand,
-footer.desktop-only .footer-col h4,
-footer.desktop-only .footer-tagline,
-footer.desktop-only .footer-nav-list a,
-footer.desktop-only .footer-bottom {
-  color:rgba(255,255,255,.94) !important;
+#home { background:transparent !important; }
+#vision { background:linear-gradient(135deg,#173d70,#1769c2) !important; }
+footer,.mobile-footer {
+  background:#17365e !important;
+  color:rgba(255,255,255,.9) !important;
 }
-footer.desktop-only .footer-nav-list a svg { stroke:#75baf0 !important; }
-.mobile-footer {
-  background:linear-gradient(135deg,#14305b,#1d487d) !important;
-  color:#fff !important;
+.footer-tagline,.footer-nav-list a { color:rgba(255,255,255,.86) !important; }
+.footer-bottom,.mobile-footer-bottom { color:rgba(255,255,255,.78) !important; }
+.section-title,.hero-title,.brand,.nav-links a,
+.about-content strong,.project-card h3,.skill-item .text,
+.contact-card .label,.mobile-section-title,.mobile-project-name {
+  color:#17365e;
 }
-.mobile-footer * { color:rgba(255,255,255,.94); }
-/* A single fixed particle layer, behind all readable page content. */
-.particles {
-  display:block !important;
-  position:fixed !important;
-  inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  height:100dvh !important;
-  z-index:1 !important;
+.section-desc,.about-content p,.hero-desc,.project-card .desc,
+.project-card .status,.mobile-about-desc,.mobile-connect-sub {
+  color:#40566e;
+}
+/* Never leave copy hidden if an observer misses a frame or a section is jumped to. */
+.reveal,.reveal.visible {
   opacity:1 !important;
-  overflow:hidden !important;
-  pointer-events:none !important;
-  contain:strict;
+  transform:none !important;
+  transition:none !important;
 }
-.particle {
-  border-radius:50%;
-  background:radial-gradient(circle at 30% 25%,#477eaf 0%,#173f6c 48%,#0b2343 100%) !important;
-  border:1px solid rgba(117,174,222,.35);
-  box-shadow:0 0 5px rgba(16,57,99,.28),inset 0 0 2px rgba(255,255,255,.35) !important;
-  opacity:.48;
-  will-change:transform,opacity;
+a,button,.btn { cursor:pointer !important; }
+img { -webkit-user-drag:none; }
+nav,nav.scrolled {
+  background:rgba(255,255,255,.97) !important;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 22px rgba(23,54,94,.10) !important;
+  backdrop-filter:blur(12px) !important;
+  -webkit-backdrop-filter:blur(12px) !important;
 }
-@keyframes particleFloat {
-  0% { transform:translate3d(0,0,0); opacity:.22; }
-  25% { transform:translate3d(10px,-12px,0); opacity:.5; }
-  50% { transform:translate3d(-7px,-25px,0); opacity:.38; }
-  75% { transform:translate3d(-13px,-10px,0); opacity:.55; }
-  100% { transform:translate3d(0,0,0); opacity:.22; }
+.project-card,.about-stat,.skill-item,.contact-card,
+.mobile-project-item,.mobile-connect-card,.mobile-about-stat,.mobile-skill-item {
+  background:rgba(255,255,255,.97) !important;
+  border-color:rgba(23,54,94,.09);
+  box-shadow:0 7px 22px rgba(23,54,94,.08) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
 }
-/* Hero portrait was pulled far above its own section and clipped by overflow:hidden. */
-.hero-photo-wrap { margin-top:-110px !important; }
+.project-card:hover,.about-stat:hover,.skill-item:hover,.contact-card:hover {
+  transform:translateY(-3px);
+}
+@media (min-width:769px) {
+  html { scroll-behavior:smooth; }
+  body { background-attachment:initial !important; }
+}
 @media (max-width:768px) {
-  .particles { display:block !important; }
-  .hero-photo-wrap { margin-top:-45px !important; }
-  footer.desktop-only { display:none !important; }
-  .mobile-footer { display:block !important; }
+  html { scroll-behavior:smooth; }
+  body { background:transparent !important; }
+  .mobile-section { background:rgba(255,255,255,.20); }
+  .mobile-vision-box {
+    background:linear-gradient(135deg,#0647c4,#2878e5) !important;
+    color:#fff !important;
+  }
 }
 @media (prefers-reduced-motion:reduce) {
-  .particle { animation:none !important; }
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation:none !important; transition:none !important; }
 }
 
+  
 
-/* === FINAL VIEWPORT BACKDROP + HERO POSITION + TEXT LEGIBILITY === */
-/* Use the existing background layer itself as the only fixed backdrop.
-   This avoids mobile browser fixed-background attachment quirks. */
-html,body {
-  background:transparent !important;
-  background-image:none !important;
-  background-attachment:initial !important;
-}
-html::before { content:none !important; display:none !important; }
-.bg-lights {
-  display:block !important;
+/* === BLUE FLOATING ORBS + REALISTIC TOUCH WATER RIPPLE === */
+.ambient-balls {
   position:fixed !important;
   inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  height:100dvh !important;
-  z-index:0 !important;
-  opacity:1 !important;
+  z-index:1 !important;
   overflow:hidden !important;
   pointer-events:none !important;
-  background:
-    radial-gradient(ellipse at 12% 18%,rgba(181,226,255,.92) 0%,transparent 38%),
-    radial-gradient(ellipse at 88% 22%,rgba(222,213,255,.85) 0%,transparent 34%),
-    radial-gradient(ellipse at 70% 88%,rgba(185,224,255,.9) 0%,transparent 40%),
-    linear-gradient(135deg,#8db9e6 0%,#d8eaff 48%,#c8c9f7 100%) !important;
-  background-repeat:no-repeat !important;
-  background-size:100% 100% !important;
   contain:strict;
 }
-.bg-lights .orb { display:none !important; animation:none !important; }
-body { position:relative; min-height:100%; }
-section,.mobile-section,.container,footer,.mobile-footer { position:relative; z-index:2; }
-.particles { z-index:1 !important; }
-nav { z-index:1000 !important; }
-/* Restore the original hero image placement instead of the accidental -110px override. */
-.hero-photo-wrap { margin-top:-280px !important; }
+.ambient-ball {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  opacity:var(--alpha);
+  background:
+    radial-gradient(circle at 29% 24%,rgba(255,255,255,.98) 0 7%,rgba(177,224,255,.95) 15%,rgba(64,157,235,.9) 43%,rgba(18,104,201,.48) 72%,rgba(18,104,201,.08) 100%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 0 9px rgba(34,130,218,.35),0 0 22px rgba(50,145,225,.2),inset -2px -3px 6px rgba(10,81,160,.16);
+  animation:blueOrbDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+  will-change:transform;
+}
+@keyframes blueOrbDrift {
+  0% { transform:translate3d(0,0,0) scale(.82); }
+  25% { transform:translate3d(var(--drift),-12vh,0) scale(1); }
+  55% { transform:translate3d(calc(var(--drift) * -.55),10vh,0) scale(.92); }
+  100% { transform:translate3d(calc(var(--drift) * .75),-18vh,0) scale(1.08); }
+}
+.ripple-burst {
+  position:fixed;
+  left:var(--px);
+  top:var(--py);
+  width:190px;
+  height:190px;
+  z-index:2001;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 2px 5px rgba(27,126,205,.10));
+}
+.ripple-ring {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:18px;
+  height:18px;
+  border:2px solid rgba(47,145,213,.72);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.12);
+  box-shadow:0 0 0 2px rgba(255,255,255,.32),inset 0 0 7px rgba(255,255,255,.55);
+  animation:waterRingExpand 1.12s cubic-bezier(.12,.48,.24,1) forwards;
+}
+.ripple-ring:nth-child(2) { animation-delay:.10s; border-color:rgba(83,169,224,.56); }
+.ripple-ring:nth-child(3) { animation-delay:.20s; border-color:rgba(36,121,195,.38); }
+.ripple-ring:nth-child(4) { animation-delay:.30s; border-width:1px; border-color:rgba(255,255,255,.88); }
+@keyframes waterRingExpand {
+  0% { opacity:.92; transform:translate(-50%,-50%) scale(.12,.12); }
+  55% { opacity:.48; }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(8.8,6.1); }
+}
+.ripple-shine {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.72),rgba(117,194,239,.25) 48%,transparent 74%);
+  transform:translate(-50%,-50%) scale(.3);
+  animation:waterShine .55s ease-out forwards;
+}
+@keyframes waterShine {
+  0% { opacity:.9; transform:translate(-50%,-50%) scale(.3); }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(3.8); }
+}
+.ripple-drop {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:5px;
+  height:8px;
+  border-radius:70% 30% 65% 35%;
+  background:linear-gradient(145deg,#fff,rgba(65,157,222,.72));
+  box-shadow:0 0 5px rgba(65,157,222,.25);
+  animation:waterDrop .62s ease-out forwards;
+}
+@keyframes waterDrop {
+  0% { opacity:.9; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(0) scale(.8); }
+  100% { opacity:0; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28px) scale(.15); }
+}
 @media (max-width:768px) {
-  .hero-photo-wrap { margin-top:-80px !important; }
+  .ambient-ball { box-shadow:0 0 7px rgba(34,130,218,.28),inset -1px -2px 4px rgba(10,81,160,.12); }
+  .ripple-burst { width:150px; height:150px; }
 }
-/* Strong readable text colors across light glass sections. */
-.hero-title,.section-title,.about-content strong,
-.project-card h3,.skill-item .text,.contact-card .label,
-.mobile-section-title,.mobile-project-name,.mobile-connect-label {
-  color:#17365e !important;
-}
-.hero-tagline,.hero-desc,.section-desc,.about-content p,
-.project-card .desc,.project-card .status,.mobile-about-desc,
-.mobile-project-desc,.mobile-connect-sub,.mobile-skill-text {
-  color:#354e68 !important;
-}
-.section-label,.hero-eyebrow { color:#175fa7 !important; }
-#about,#projects,#skills,#contact,
-.mobile-project-item,.mobile-connect-card,.mobile-about-card,.mobile-skill-item {
-  color:#354e68;
-}
-/* Keep mobile and desktop on the exact same fixed gradient. */
-@media (max-width:768px) {
-  html,body { background:transparent !important; }
-  .bg-lights { position:fixed !important; }
+@media (prefers-reduced-motion:reduce) {
+  .ambient-ball,.ripple-burst { animation:none !important; display:none !important; }
 }
 
-</style>
+  
+/* === FINAL PAGE LAYERING, CONTRAST AND FIXED BLUE ORBS === */
+html, body {
+  min-height:100%;
+  background:#eaf4ff !important;
+  background-attachment:initial !important;
+}
+body { position:relative; color:#30465f !important; }
+.bg-lights {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  display:block !important;
+  background:
+    radial-gradient(ellipse at 12% 10%,rgba(186,224,255,.72),transparent 42%),
+    radial-gradient(ellipse at 88% 22%,rgba(220,215,255,.66),transparent 40%),
+    linear-gradient(135deg,#edf7ff 0%,#dcecff 55%,#e8e6fb 100%) !important;
+}
+.ambient-balls {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:2 !important;
+  display:block !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  contain:strict;
+}
+.ambient-ball {
+  opacity:var(--alpha) !important;
+  background:
+    radial-gradient(circle at 28% 23%,#e9f7ff 0%,#8ccaff 10%,#287ed0 34%,#0750a3 68%,rgba(3,42,91,.92) 100%) !important;
+  border:1px solid rgba(8,67,132,.42) !important;
+  box-shadow:
+    0 0 8px rgba(7,75,150,.32),
+    0 0 20px rgba(9,83,164,.24),
+    inset -3px -4px 8px rgba(0,24,61,.38),
+    inset 2px 2px 5px rgba(255,255,255,.45) !important;
+  animation:blueOrbDrift var(--duration) ease-in-out var(--delay) infinite alternate !important;
+}
+section,.mobile-section {
+  position:relative !important;
+  z-index:3 !important;
+  background:rgba(255,255,255,.10) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+#home { background:transparent !important; }
+#about,#projects,#skills,#contact {
+  background:rgba(255,255,255,.10) !important;
+}
+.container { position:relative !important; z-index:4 !important; }
+.project-card,.about-stat,.skill-item,.contact-card,
+.mobile-project-item,.mobile-connect-card,.mobile-about-stat,.mobile-skill-item {
+  position:relative;
+  z-index:4;
+  background:rgba(255,255,255,.94) !important;
+  color:#30465f !important;
+  box-shadow:0 8px 24px rgba(14,57,104,.10) !important;
+}
+.section-title,.hero-title,.brand,.nav-links a,
+.about-content strong,.project-card h3,.skill-item .text,
+.contact-card .label,.mobile-section-title,.mobile-project-name {
+  color:#153b67 !important;
+}
+.section-desc,.about-content p,.hero-desc,.project-card .desc,
+.project-card .status,.mobile-about-desc,.mobile-connect-sub,
+.mobile-project-desc,.mobile-feature-sub {
+  color:#344e69 !important;
+}
+footer,.mobile-footer {
+  position:relative !important;
+  z-index:8 !important;
+  isolation:isolate !important;
+  background:#102f55 !important;
+  background-image:none !important;
+  color:#fff !important;
+  opacity:1 !important;
+}
+footer::before,.mobile-footer::before { content:none !important; display:none !important; }
+footer .footer-brand,footer .footer-col h4,footer .footer-bottom,
+footer .footer-tagline,footer .footer-nav-list a,
+.mobile-footer .mobile-footer-brand,.mobile-footer .mobile-footer-tagline,
+.mobile-footer .mobile-footer-bottom {
+  color:#fff !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+nav,nav.scrolled { z-index:1000 !important; }
+@media (max-width:768px) {
+  .ambient-ball {
+    box-shadow:0 0 7px rgba(7,75,150,.28),inset -2px -3px 6px rgba(0,24,61,.32) !important;
+  }
+  .mobile-section { background:rgba(255,255,255,.08) !important; }
+  .mobile-footer { background:#102f55 !important; }
+}
+
+  </style>
 </head>
 <body>
 
@@ -940,7 +1085,8 @@ nav { z-index:1000 !important; }
     <div class="orb orb-3"></div>
   </div>
 
-  <div class="particles" id="particles"></div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="ambient-balls" id="ambientBalls" aria-hidden="true"></div>
 
   <nav id="navbar">
     <div class="container nav-inner">
@@ -1264,27 +1410,79 @@ nav { z-index:1000 !important; }
       });
     }
 
+
+
+    // Blue glass-like orbs drift gently across the entire fixed viewport.
+    const ambientBalls = document.getElementById('ambientBalls');
+    function buildAmbientBalls() {
+      if (!ambientBalls) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ambientBalls.replaceChildren();
+        return;
+      }
+      const count = window.innerWidth < 768 ? 28 : 56;
+      ambientBalls.replaceChildren();
+      for (let i = 0; i < count; i++) {
+        const ball = document.createElement('span');
+        ball.className = 'ambient-ball';
+        ball.style.setProperty('--x', (Math.random() * 98) + '%');
+        ball.style.setProperty('--y', (Math.random() * 96) + '%');
+        ball.style.setProperty('--size', (Math.random() * 17 + 7) + 'px');
+        ball.style.setProperty('--duration', (Math.random() * 13 + 12) + 's');
+        ball.style.setProperty('--delay', (-Math.random() * 24) + 's');
+        ball.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        ball.style.setProperty('--alpha', (Math.random() * .26 + .48).toFixed(2));
+        ambientBalls.appendChild(ball);
+      }
+    }
+    buildAmbientBalls();
+
+    // A layered water disturbance follows every tap/click on the page.
+    document.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button > 0) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const burst = document.createElement('span');
+      burst.className = 'ripple-burst';
+      burst.style.setProperty('--px', event.clientX + 'px');
+      burst.style.setProperty('--py', event.clientY + 'px');
+      for (let i = 0; i < 4; i++) {
+        const ring = document.createElement('span');
+        ring.className = 'ripple-ring';
+        burst.appendChild(ring);
+      }
+      const shine = document.createElement('span');
+      shine.className = 'ripple-shine';
+      burst.appendChild(shine);
+      for (let i = 0; i < 5; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'ripple-drop';
+        drop.style.setProperty('--angle', (i * 72 + Math.random() * 18) + 'deg');
+        burst.appendChild(drop);
+      }
+      document.body.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 1500);
+    }, { passive:true });
+
     // BALLS — FULL PAGE, continuously moving on all devices
     const particlesContainer = document.getElementById('particles');
     function createParticles() {
-      if (!particlesContainer) return;
       const isMobile = window.innerWidth < 768;
-      const count = isMobile ? 22 : 38;
-      particlesContainer.replaceChildren();
+      const count = isMobile ? 60 : 120;
+      particlesContainer.innerHTML = '';
       for (let i = 0; i < count; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
-        const size = Math.random() * 3 + 2.5;
+        const size = Math.random() * 6 + 2;
         p.style.left = Math.random() * 100 + '%';
-        p.style.top = Math.random() * 100 + '%';
+        p.style.top = (Math.random() * 150 + 100) + '%';
         p.style.width = size + 'px';
         p.style.height = size + 'px';
-        p.style.animationDuration = (Math.random() * 14 + 18) + 's';
-        p.style.animationDelay = (-Math.random() * 24) + 's';
+        p.style.animationDuration = (Math.random() * 25 + 15) + 's';
+        p.style.animationDelay = (Math.random() * 40) + 's';
         particlesContainer.appendChild(p);
       }
     }
-    createParticles();
+    // Decorative particles disabled for stable, low-overhead scrolling.
 
     // 3D PHOTO TILT (desktop + tablet)
     const photoWrap = document.getElementById('photoWrap');
@@ -1408,13 +1606,13 @@ nav { z-index:1000 !important; }
     // Do not intercept touchmove: preserve native momentum scrolling. CSS overscroll-behavior handles page boundaries.
     // Keep native touch scrolling and browser gestures; do not cancel touchend.
 
-    // Native text selection, copy, context menu and image interactions remain enabled.
+    // Keep normal browser interactions available: text selection, copy and context menu.
 
     // RESIZE
     let resizeTimeout;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(createParticles, 300);
+      resizeTimeout = setTimeout(buildAmbientBalls, 300);
     });
   </script>
 </body>
