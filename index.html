@@ -441,7 +441,7 @@
       }
       .hero-grid { gap: 20px; }
       .hero-photo-wrap img { max-width: 600px; }
-      .hero-photo-wrap { margin-top: -80px; }
+      .hero-photo-wrap { margin-top: -45px; }
       .hero-text { padding-top: 60px; }
       .about-grid { gap: 40px; }
       .contact-grid { gap: 28px; max-width: 100%; }
@@ -772,6 +772,97 @@ section,.mobile-section,.desktop-only {
       linear-gradient(135deg,#b9e3fa 0%,#d8eaff 52%,#d9d2fa 100%)!important;
     background-size:100% 100%!important;
   }
+}
+
+
+/* === STABILITY, CONTRAST AND BACKGROUND PARTICLE FIXES === */
+html {
+  scroll-behavior:smooth;
+  background:transparent !important;
+  overscroll-behavior-y:contain;
+}
+body {
+  background:transparent !important;
+  background-image:none !important;
+  background-attachment:initial !important;
+  color:#344b63;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+  -webkit-touch-callout:default !important;
+}
+/* Keep the original fixed gradient as one viewport-sized layer. */
+html::before {
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+  pointer-events:none !important;
+}
+/* Fix a cascade bug: .desktop-only was making the desktop footer transparent. */
+footer.desktop-only {
+  display:block;
+  position:relative;
+  z-index:3 !important;
+  background:linear-gradient(135deg,rgba(20,48,91,.98),rgba(29,72,125,.98)) !important;
+  color:rgba(255,255,255,.96) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+footer.desktop-only .footer-brand,
+footer.desktop-only .footer-col h4,
+footer.desktop-only .footer-tagline,
+footer.desktop-only .footer-nav-list a,
+footer.desktop-only .footer-bottom {
+  color:rgba(255,255,255,.94) !important;
+}
+footer.desktop-only .footer-nav-list a svg { stroke:#75baf0 !important; }
+.mobile-footer {
+  background:linear-gradient(135deg,#14305b,#1d487d) !important;
+  color:#fff !important;
+}
+.mobile-footer * { color:rgba(255,255,255,.94); }
+/* A single fixed particle layer, behind all readable page content. */
+.particles {
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  z-index:1 !important;
+  opacity:1 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  contain:strict;
+}
+.particle {
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#477eaf 0%,#173f6c 48%,#0b2343 100%) !important;
+  border:1px solid rgba(117,174,222,.35);
+  box-shadow:0 0 5px rgba(16,57,99,.28),inset 0 0 2px rgba(255,255,255,.35) !important;
+  opacity:.48;
+  will-change:transform,opacity;
+}
+@keyframes particleFloat {
+  0% { transform:translate3d(0,0,0); opacity:.22; }
+  25% { transform:translate3d(10px,-12px,0); opacity:.5; }
+  50% { transform:translate3d(-7px,-25px,0); opacity:.38; }
+  75% { transform:translate3d(-13px,-10px,0); opacity:.55; }
+  100% { transform:translate3d(0,0,0); opacity:.22; }
+}
+/* Hero portrait was pulled far above its own section and clipped by overflow:hidden. */
+.hero-photo-wrap { margin-top:-110px !important; }
+@media (max-width:768px) {
+  .particles { display:block !important; }
+  .hero-photo-wrap { margin-top:-45px !important; }
+  footer.desktop-only { display:none !important; }
+  .mobile-footer { display:block !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .particle { animation:none !important; }
 }
 
 </style>
@@ -1114,19 +1205,20 @@ section,.mobile-section,.desktop-only {
     // BALLS — FULL PAGE, continuously moving on all devices
     const particlesContainer = document.getElementById('particles');
     function createParticles() {
+      if (!particlesContainer) return;
       const isMobile = window.innerWidth < 768;
-      const count = isMobile ? 60 : 120;
-      particlesContainer.innerHTML = '';
+      const count = isMobile ? 22 : 38;
+      particlesContainer.replaceChildren();
       for (let i = 0; i < count; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
-        const size = Math.random() * 6 + 2;
+        const size = Math.random() * 3 + 2.5;
         p.style.left = Math.random() * 100 + '%';
-        p.style.top = (Math.random() * 150 + 100) + '%';
+        p.style.top = Math.random() * 100 + '%';
         p.style.width = size + 'px';
         p.style.height = size + 'px';
-        p.style.animationDuration = (Math.random() * 25 + 15) + 's';
-        p.style.animationDelay = (Math.random() * 40) + 's';
+        p.style.animationDuration = (Math.random() * 14 + 18) + 's';
+        p.style.animationDelay = (-Math.random() * 24) + 's';
         particlesContainer.appendChild(p);
       }
     }
@@ -1254,12 +1346,7 @@ section,.mobile-section,.desktop-only {
     // Do not intercept touchmove: preserve native momentum scrolling. CSS overscroll-behavior handles page boundaries.
     // Keep native touch scrolling and browser gestures; do not cancel touchend.
 
-    // BLOCK COPY/CUT/CONTEXTMENU
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('copy', e => e.preventDefault());
-    document.addEventListener('cut', e => e.preventDefault());
-    document.addEventListener('selectstart', e => e.preventDefault());
-    document.addEventListener('dragstart', e => e.preventDefault());
+    // Native text selection, copy, context menu and image interactions remain enabled.
 
     // RESIZE
     let resizeTimeout;
