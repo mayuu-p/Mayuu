@@ -876,96 +876,104 @@ nav,nav.scrolled {
 }
 
   
-/* === FIXED AMBIENT MOTION + WATER RIPPLE INTERACTIONS === */
-.bg-lights {
+
+/* === BLUE FLOATING ORBS + REALISTIC TOUCH WATER RIPPLE === */
+.ambient-balls {
   position:fixed !important;
   inset:0 !important;
-  z-index:0 !important;
-  display:block !important;
-  opacity:1 !important;
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(178,222,255,.82) 0%,transparent 42%),
-    radial-gradient(ellipse at 88% 20%,rgba(220,213,255,.78) 0%,transparent 40%),
-    radial-gradient(ellipse at 68% 90%,rgba(186,222,255,.78) 0%,transparent 42%),
-    linear-gradient(135deg,#eaf5ff 0%,#dcecff 52%,#e6e4fb 100%) !important;
-}
-.ambient-balls {
-  position:fixed;
-  inset:0;
-  z-index:1;
-  overflow:hidden;
-  pointer-events:none;
+  z-index:1 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
   contain:strict;
 }
 .ambient-ball {
   position:absolute;
-  bottom:-34px;
   left:var(--x);
+  top:var(--y);
   width:var(--size);
   height:var(--size);
   border-radius:50%;
-  opacity:0;
-  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.98),rgba(95,174,238,.62) 48%,rgba(48,126,205,.18) 74%,transparent 76%);
-  box-shadow:0 0 12px rgba(83,160,225,.18);
-  animation:ambientRise var(--duration) linear var(--delay) infinite;
-  will-change:transform,opacity;
+  opacity:var(--alpha);
+  background:
+    radial-gradient(circle at 29% 24%,rgba(255,255,255,.98) 0 7%,rgba(177,224,255,.95) 15%,rgba(64,157,235,.9) 43%,rgba(18,104,201,.48) 72%,rgba(18,104,201,.08) 100%);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 0 9px rgba(34,130,218,.35),0 0 22px rgba(50,145,225,.2),inset -2px -3px 6px rgba(10,81,160,.16);
+  animation:blueOrbDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+  will-change:transform;
 }
-@keyframes ambientRise {
-  0% { transform:translate3d(0,0,0) scale(.72); opacity:0; }
-  12% { opacity:var(--alpha); }
-  82% { opacity:calc(var(--alpha) * .72); }
-  100% { transform:translate3d(var(--drift),-115vh,0) scale(1.12); opacity:0; }
+@keyframes blueOrbDrift {
+  0% { transform:translate3d(0,0,0) scale(.82); }
+  25% { transform:translate3d(var(--drift),-12vh,0) scale(1); }
+  55% { transform:translate3d(calc(var(--drift) * -.55),10vh,0) scale(.92); }
+  100% { transform:translate3d(calc(var(--drift) * .75),-18vh,0) scale(1.08); }
 }
-.ripple-wave {
+.ripple-burst {
   position:fixed;
   left:var(--px);
   top:var(--py);
-  width:14px;
-  height:14px;
-  border:2px solid rgba(62,151,218,.78);
-  border-radius:50%;
+  width:190px;
+  height:190px;
+  z-index:2001;
   pointer-events:none;
-  z-index:2000;
-  transform:translate(-50%,-50%) scale(.15);
-  box-shadow:0 0 0 5px rgba(105,183,235,.12),inset 0 0 8px rgba(105,183,235,.12);
-  animation:waterRipple .85s cubic-bezier(.12,.62,.24,1) forwards;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 2px 5px rgba(27,126,205,.10));
 }
-.ripple-wave.wave-two {
-  animation-delay:.12s;
-  border-color:rgba(106,174,224,.48);
-  width:20px;
-  height:20px;
-}
-@keyframes waterRipple {
-  0% { opacity:.85; transform:translate(-50%,-50%) scale(.15); }
-  100% { opacity:0; transform:translate(-50%,-50%) scale(8); }
-}
-/* Keep all page content above the decorative fixed layer. */
-.container,section,.mobile-section,footer,.mobile-footer,nav { position:relative; z-index:2; }
-nav { z-index:1000; }
-footer,.mobile-footer {
-  position:relative !important;
-  z-index:3 !important;
-  isolation:isolate;
-  background:#17365e !important;
-  background-image:linear-gradient(135deg,#17365e,#214a78) !important;
-  color:rgba(255,255,255,.94) !important;
-}
-footer::before,.mobile-footer::before {
-  content:"";
+.ripple-ring {
   position:absolute;
-  inset:0;
-  z-index:-1;
-  background:linear-gradient(135deg,#17365e,#214a78);
+  left:50%;
+  top:50%;
+  width:18px;
+  height:18px;
+  border:2px solid rgba(47,145,213,.72);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.12);
+  box-shadow:0 0 0 2px rgba(255,255,255,.32),inset 0 0 7px rgba(255,255,255,.55);
+  animation:waterRingExpand 1.12s cubic-bezier(.12,.48,.24,1) forwards;
 }
-.footer-tagline,.footer-nav-list a,.footer-bottom,.mobile-footer-tagline,.mobile-footer-bottom {
-  color:rgba(255,255,255,.88) !important;
+.ripple-ring:nth-child(2) { animation-delay:.10s; border-color:rgba(83,169,224,.56); }
+.ripple-ring:nth-child(3) { animation-delay:.20s; border-color:rgba(36,121,195,.38); }
+.ripple-ring:nth-child(4) { animation-delay:.30s; border-width:1px; border-color:rgba(255,255,255,.88); }
+@keyframes waterRingExpand {
+  0% { opacity:.92; transform:translate(-50%,-50%) scale(.12,.12); }
+  55% { opacity:.48; }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(8.8,6.1); }
+}
+.ripple-shine {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.72),rgba(117,194,239,.25) 48%,transparent 74%);
+  transform:translate(-50%,-50%) scale(.3);
+  animation:waterShine .55s ease-out forwards;
+}
+@keyframes waterShine {
+  0% { opacity:.9; transform:translate(-50%,-50%) scale(.3); }
+  100% { opacity:0; transform:translate(-50%,-50%) scale(3.8); }
+}
+.ripple-drop {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:5px;
+  height:8px;
+  border-radius:70% 30% 65% 35%;
+  background:linear-gradient(145deg,#fff,rgba(65,157,222,.72));
+  box-shadow:0 0 5px rgba(65,157,222,.25);
+  animation:waterDrop .62s ease-out forwards;
+}
+@keyframes waterDrop {
+  0% { opacity:.9; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(0) scale(.8); }
+  100% { opacity:0; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-28px) scale(.15); }
 }
 @media (max-width:768px) {
-  .ambient-ball { box-shadow:0 0 8px rgba(83,160,225,.14); }
+  .ambient-ball { box-shadow:0 0 7px rgba(34,130,218,.28),inset -1px -2px 4px rgba(10,81,160,.12); }
+  .ripple-burst { width:150px; height:150px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .ambient-ball,.ripple-wave { animation:none !important; display:none !important; }
+  .ambient-ball,.ripple-burst { animation:none !important; display:none !important; }
 }
 
   </style>
@@ -1307,41 +1315,56 @@ footer::before,.mobile-footer::before {
     }
 
 
-    // Lightweight bubbles rise inside a fixed viewport layer, independent of page scroll.
+
+    // Blue glass-like orbs drift gently across the entire fixed viewport.
     const ambientBalls = document.getElementById('ambientBalls');
     function buildAmbientBalls() {
       if (!ambientBalls) return;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) { ambientBalls.replaceChildren(); return; }
-      const count = window.innerWidth < 768 ? 13 : 25;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ambientBalls.replaceChildren();
+        return;
+      }
+      const count = window.innerWidth < 768 ? 22 : 42;
       ambientBalls.replaceChildren();
       for (let i = 0; i < count; i++) {
         const ball = document.createElement('span');
         ball.className = 'ambient-ball';
-        ball.style.setProperty('--x', (Math.random() * 100) + '%');
+        ball.style.setProperty('--x', (Math.random() * 98) + '%');
+        ball.style.setProperty('--y', (Math.random() * 96) + '%');
         ball.style.setProperty('--size', (Math.random() * 10 + 5) + 'px');
-        ball.style.setProperty('--duration', (Math.random() * 15 + 18) + 's');
-        ball.style.setProperty('--delay', (-Math.random() * 32) + 's');
-        ball.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
-        ball.style.setProperty('--alpha', (Math.random() * .22 + .16).toFixed(2));
+        ball.style.setProperty('--duration', (Math.random() * 13 + 12) + 's');
+        ball.style.setProperty('--delay', (-Math.random() * 24) + 's');
+        ball.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        ball.style.setProperty('--alpha', (Math.random() * .30 + .28).toFixed(2));
         ambientBalls.appendChild(ball);
       }
     }
     buildAmbientBalls();
 
-    // Finger/mouse press creates two soft expanding water rings at the exact contact point.
+    // A layered water disturbance follows every tap/click on the page.
     document.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button > 0) return;
-      const target = event.target.closest('a,button,.btn,.project-card,.skill-item,.contact-card,.about-stat,.mobile-project-item');
-      if (!target) return;
-      for (let i = 0; i < 2; i++) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const burst = document.createElement('span');
+      burst.className = 'ripple-burst';
+      burst.style.setProperty('--px', event.clientX + 'px');
+      burst.style.setProperty('--py', event.clientY + 'px');
+      for (let i = 0; i < 4; i++) {
         const ring = document.createElement('span');
-        ring.className = 'ripple-wave' + (i ? ' wave-two' : '');
-        ring.style.setProperty('--px', event.clientX + 'px');
-        ring.style.setProperty('--py', event.clientY + 'px');
-        document.body.appendChild(ring);
-        ring.addEventListener('animationend', () => ring.remove(), { once:true });
+        ring.className = 'ripple-ring';
+        burst.appendChild(ring);
       }
+      const shine = document.createElement('span');
+      shine.className = 'ripple-shine';
+      burst.appendChild(shine);
+      for (let i = 0; i < 5; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'ripple-drop';
+        drop.style.setProperty('--angle', (i * 72 + Math.random() * 18) + 'deg');
+        burst.appendChild(drop);
+      }
+      document.body.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 1500);
     }, { passive:true });
 
     // BALLS — FULL PAGE, continuously moving on all devices
