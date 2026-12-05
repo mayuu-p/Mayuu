@@ -905,15 +905,15 @@ nav,nav.scrolled {
   height:var(--size);
   border-radius:50%;
   opacity:var(--alpha);
-  background:radial-gradient(circle at 30% 26%,#477fb5 0%,#174574 42%,#0b2b50 100%);
-  box-shadow:0 0 5px rgba(9,43,80,.24),inset 0 0 2px rgba(210,233,255,.32);
-  animation:ambientDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+  background:radial-gradient(circle at 28% 24%,#294b70 0%,#071d38 42%,#020b19 82%,#000 100%);
+  border:1px solid rgba(76,121,165,.38);
+  box-shadow:0 0 5px rgba(3,18,38,.48),0 0 10px rgba(7,35,66,.22),inset 0 0 2px rgba(161,196,229,.25);
+  animation:asteroidFlight var(--duration) linear var(--delay) infinite;
   will-change:transform;
 }
-@keyframes ambientDrift {
-  0% { transform:translate3d(0,0,0); }
-  50% { transform:translate3d(var(--drift),-12px,0); }
-  100% { transform:translate3d(calc(var(--drift) * -.65),9px,0); }
+@keyframes asteroidFlight {
+  0% { transform:translate3d(-12vw,0,0) rotate(0deg); }
+  100% { transform:translate3d(112vw,var(--travel-y),0) rotate(260deg); }
 }
 .ripple-wave {
   position:fixed;
@@ -1361,18 +1361,18 @@ nav { position:fixed !important; z-index:1000 !important; }
         ambientBalls.replaceChildren();
         return;
       }
-      const count = window.innerWidth < 768 ? 18 : 32;
+      const count = window.innerWidth < 768 ? 34 : 64;
       ambientBalls.replaceChildren();
       for (let i = 0; i < count; i++) {
         const ball = document.createElement('span');
         ball.className = 'ambient-ball';
-        ball.style.setProperty('--x', (Math.random() * 98) + '%');
-        ball.style.setProperty('--y', (Math.random() * 96) + '%');
-        ball.style.setProperty('--size', (Math.random() * 3.5 + 3) + 'px');
-        ball.style.setProperty('--duration', (Math.random() * 12 + 18) + 's');
-        ball.style.setProperty('--delay', (-Math.random() * 24) + 's');
-        ball.style.setProperty('--drift', (Math.random() * 24 - 12) + 'px');
-        ball.style.setProperty('--alpha', (Math.random() * .18 + .22).toFixed(2));
+        ball.style.setProperty('--x', (Math.random() * 100) + '%');
+        ball.style.setProperty('--y', (Math.random() * 100) + '%');
+        ball.style.setProperty('--size', (Math.random() * 5 + 2.5) + 'px');
+        ball.style.setProperty('--duration', (Math.random() * 5 + 3.5) + 's');
+        ball.style.setProperty('--delay', (-Math.random() * 9) + 's');
+        ball.style.setProperty('--travel-y', (Math.random() * 34 - 17) + 'vh');
+        ball.style.setProperty('--alpha', (Math.random() * .28 + .48).toFixed(2));
         ambientBalls.appendChild(ball);
       }
     }
