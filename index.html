@@ -19,7 +19,7 @@
       --transition: 0.3s ease;
       --max-w: 1200px;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
@@ -1567,7 +1567,16 @@ nav { position:fixed !important; z-index:1000 !important; }
     // Do not intercept touchmove: preserve native momentum scrolling. CSS overscroll-behavior handles page boundaries.
     // Keep native touch scrolling and browser gestures; do not cancel touchend.
 
-    // Keep normal browser interactions available: text selection, copy and context menu.
+    // Disable ordinary text copying and selection across the whole website.
+    document.addEventListener('copy', event => event.preventDefault(), true);
+    document.addEventListener('cut', event => event.preventDefault(), true);
+    document.addEventListener('contextmenu', event => event.preventDefault(), true);
+    document.addEventListener('selectstart', event => event.preventDefault(), true);
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && ['c', 'x', 'a'].includes(event.key.toLowerCase())) {
+        event.preventDefault();
+      }
+    }, true);
 
     // RESIZE
     let resizeTimeout;
