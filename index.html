@@ -774,7 +774,108 @@ section,.mobile-section,.desktop-only {
   }
 }
 
-</style>
+
+/* === FINAL STABILITY + READABILITY FIX === */
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:92px;
+  background:#e8f2ff;
+  overscroll-behavior-y:contain;
+}
+body {
+  background:none !important;
+  background-color:#e8f2ff !important;
+  color:#344b63;
+  cursor:auto !important;
+  user-select:text !important;
+  -webkit-user-select:text !important;
+  -webkit-touch-callout:default !important;
+  touch-action:pan-y;
+  min-height:100%;
+  overscroll-behavior-y:contain;
+}
+/* One viewport-anchored background: never attach it to document scrolling. */
+.bg-lights {
+  position:fixed !important;
+  inset:0 !important;
+  z-index:0 !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(178,222,255,.82) 0%,transparent 42%),
+    radial-gradient(ellipse at 88% 20%,rgba(220,213,255,.78) 0%,transparent 40%),
+    radial-gradient(ellipse at 68% 90%,rgba(186,222,255,.78) 0%,transparent 42%),
+    linear-gradient(135deg,#eaf5ff 0%,#dcecff 52%,#e6e4fb 100%);
+}
+.orb,.particles { display:none !important; }
+section,.mobile-section,footer,.mobile-footer { isolation:isolate; }
+#about,#projects,#skills,#contact {
+  background:rgba(255,255,255,.84) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+#home { background:transparent !important; }
+#vision { background:linear-gradient(135deg,#173d70,#1769c2) !important; }
+footer,.mobile-footer {
+  background:#17365e !important;
+  color:rgba(255,255,255,.9) !important;
+}
+.footer-tagline,.footer-nav-list a { color:rgba(255,255,255,.86) !important; }
+.footer-bottom,.mobile-footer-bottom { color:rgba(255,255,255,.78) !important; }
+.section-title,.hero-title,.brand,.nav-links a,
+.about-content strong,.project-card h3,.skill-item .text,
+.contact-card .label,.mobile-section-title,.mobile-project-name {
+  color:#17365e;
+}
+.section-desc,.about-content p,.hero-desc,.project-card .desc,
+.project-card .status,.mobile-about-desc,.mobile-connect-sub {
+  color:#40566e;
+}
+/* Never leave copy hidden if an observer misses a frame or a section is jumped to. */
+.reveal,.reveal.visible {
+  opacity:1 !important;
+  transform:none !important;
+  transition:none !important;
+}
+a,button,.btn { cursor:pointer !important; }
+img { -webkit-user-drag:none; }
+nav,nav.scrolled {
+  background:rgba(255,255,255,.97) !important;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 22px rgba(23,54,94,.10) !important;
+  backdrop-filter:blur(12px) !important;
+  -webkit-backdrop-filter:blur(12px) !important;
+}
+.project-card,.about-stat,.skill-item,.contact-card,
+.mobile-project-item,.mobile-connect-card,.mobile-about-stat,.mobile-skill-item {
+  background:rgba(255,255,255,.97) !important;
+  border-color:rgba(23,54,94,.09);
+  box-shadow:0 7px 22px rgba(23,54,94,.08) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.project-card:hover,.about-stat:hover,.skill-item:hover,.contact-card:hover {
+  transform:translateY(-3px);
+}
+@media (min-width:769px) {
+  html { scroll-behavior:smooth; }
+  body { background-attachment:initial !important; }
+}
+@media (max-width:768px) {
+  html { scroll-behavior:smooth; }
+  body { background:transparent !important; }
+  .mobile-section { background:rgba(255,255,255,.20); }
+  .mobile-vision-box {
+    background:linear-gradient(135deg,#0647c4,#2878e5) !important;
+    color:#fff !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation:none !important; transition:none !important; }
+}
+
+  </style>
 </head>
 <body>
 
@@ -1130,7 +1231,7 @@ section,.mobile-section,.desktop-only {
         particlesContainer.appendChild(p);
       }
     }
-    createParticles();
+    // Decorative particles disabled for stable, low-overhead scrolling.
 
     // 3D PHOTO TILT (desktop + tablet)
     const photoWrap = document.getElementById('photoWrap');
@@ -1254,18 +1355,13 @@ section,.mobile-section,.desktop-only {
     // Do not intercept touchmove: preserve native momentum scrolling. CSS overscroll-behavior handles page boundaries.
     // Keep native touch scrolling and browser gestures; do not cancel touchend.
 
-    // BLOCK COPY/CUT/CONTEXTMENU
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('copy', e => e.preventDefault());
-    document.addEventListener('cut', e => e.preventDefault());
-    document.addEventListener('selectstart', e => e.preventDefault());
-    document.addEventListener('dragstart', e => e.preventDefault());
+    // Keep normal browser interactions available: text selection, copy and context menu.
 
     // RESIZE
     let resizeTimeout;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(createParticles, 300);
+      resizeTimeout = setTimeout(() => {}, 300);
     });
   </script>
 </body>
