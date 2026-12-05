@@ -865,6 +865,68 @@ footer.desktop-only .footer-nav-list a svg { stroke:#75baf0 !important; }
   .particle { animation:none !important; }
 }
 
+
+/* === FINAL VIEWPORT BACKDROP + HERO POSITION + TEXT LEGIBILITY === */
+/* Use the existing background layer itself as the only fixed backdrop.
+   This avoids mobile browser fixed-background attachment quirks. */
+html,body {
+  background:transparent !important;
+  background-image:none !important;
+  background-attachment:initial !important;
+}
+html::before { content:none !important; display:none !important; }
+.bg-lights {
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  z-index:0 !important;
+  opacity:1 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(181,226,255,.92) 0%,transparent 38%),
+    radial-gradient(ellipse at 88% 22%,rgba(222,213,255,.85) 0%,transparent 34%),
+    radial-gradient(ellipse at 70% 88%,rgba(185,224,255,.9) 0%,transparent 40%),
+    linear-gradient(135deg,#8db9e6 0%,#d8eaff 48%,#c8c9f7 100%) !important;
+  background-repeat:no-repeat !important;
+  background-size:100% 100% !important;
+  contain:strict;
+}
+.bg-lights .orb { display:none !important; animation:none !important; }
+body { position:relative; min-height:100%; }
+section,.mobile-section,.container,footer,.mobile-footer { position:relative; z-index:2; }
+.particles { z-index:1 !important; }
+nav { z-index:1000 !important; }
+/* Restore the original hero image placement instead of the accidental -110px override. */
+.hero-photo-wrap { margin-top:-280px !important; }
+@media (max-width:768px) {
+  .hero-photo-wrap { margin-top:-80px !important; }
+}
+/* Strong readable text colors across light glass sections. */
+.hero-title,.section-title,.about-content strong,
+.project-card h3,.skill-item .text,.contact-card .label,
+.mobile-section-title,.mobile-project-name,.mobile-connect-label {
+  color:#17365e !important;
+}
+.hero-tagline,.hero-desc,.section-desc,.about-content p,
+.project-card .desc,.project-card .status,.mobile-about-desc,
+.mobile-project-desc,.mobile-connect-sub,.mobile-skill-text {
+  color:#354e68 !important;
+}
+.section-label,.hero-eyebrow { color:#175fa7 !important; }
+#about,#projects,#skills,#contact,
+.mobile-project-item,.mobile-connect-card,.mobile-about-card,.mobile-skill-item {
+  color:#354e68;
+}
+/* Keep mobile and desktop on the exact same fixed gradient. */
+@media (max-width:768px) {
+  html,body { background:transparent !important; }
+  .bg-lights { position:fixed !important; }
+}
+
 </style>
 </head>
 <body>
