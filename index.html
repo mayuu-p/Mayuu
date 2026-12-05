@@ -774,202 +774,7 @@ section,.mobile-section,.desktop-only {
   }
 }
 
-
-/* === FINAL STABILITY + READABILITY FIX === */
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:92px;
-  background:#e8f2ff;
-  overscroll-behavior-y:contain;
-}
-body {
-  background:none !important;
-  background-color:#e8f2ff !important;
-  color:#344b63;
-  cursor:auto !important;
-  user-select:text !important;
-  -webkit-user-select:text !important;
-  -webkit-touch-callout:default !important;
-  touch-action:pan-y;
-  min-height:100%;
-  overscroll-behavior-y:contain;
-}
-/* One viewport-anchored background: never attach it to document scrolling. */
-.bg-lights {
-  position:fixed !important;
-  inset:0 !important;
-  z-index:0 !important;
-  opacity:1 !important;
-  pointer-events:none !important;
-  background:
-    radial-gradient(ellipse at 12% 12%,rgba(178,222,255,.82) 0%,transparent 42%),
-    radial-gradient(ellipse at 88% 20%,rgba(220,213,255,.78) 0%,transparent 40%),
-    radial-gradient(ellipse at 68% 90%,rgba(186,222,255,.78) 0%,transparent 42%),
-    linear-gradient(135deg,#eaf5ff 0%,#dcecff 52%,#e6e4fb 100%);
-}
-.orb,.particles { display:none !important; }
-section,.mobile-section,footer,.mobile-footer { isolation:isolate; }
-#about,#projects,#skills,#contact {
-  background:rgba(255,255,255,.84) !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-}
-#home { background:transparent !important; }
-#vision { background:linear-gradient(135deg,#173d70,#1769c2) !important; }
-footer,.mobile-footer {
-  background:#17365e !important;
-  color:rgba(255,255,255,.9) !important;
-}
-.footer-tagline,.footer-nav-list a { color:rgba(255,255,255,.86) !important; }
-.footer-bottom,.mobile-footer-bottom { color:rgba(255,255,255,.78) !important; }
-.section-title,.hero-title,.brand,.nav-links a,
-.about-content strong,.project-card h3,.skill-item .text,
-.contact-card .label,.mobile-section-title,.mobile-project-name {
-  color:#17365e;
-}
-.section-desc,.about-content p,.hero-desc,.project-card .desc,
-.project-card .status,.mobile-about-desc,.mobile-connect-sub {
-  color:#40566e;
-}
-/* Never leave copy hidden if an observer misses a frame or a section is jumped to. */
-.reveal,.reveal.visible {
-  opacity:1 !important;
-  transform:none !important;
-  transition:none !important;
-}
-a,button,.btn { cursor:pointer !important; }
-img { -webkit-user-drag:none; }
-nav,nav.scrolled {
-  background:rgba(255,255,255,.97) !important;
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 5px 22px rgba(23,54,94,.10) !important;
-  backdrop-filter:blur(12px) !important;
-  -webkit-backdrop-filter:blur(12px) !important;
-}
-.project-card,.about-stat,.skill-item,.contact-card,
-.mobile-project-item,.mobile-connect-card,.mobile-about-stat,.mobile-skill-item {
-  background:rgba(255,255,255,.97) !important;
-  border-color:rgba(23,54,94,.09);
-  box-shadow:0 7px 22px rgba(23,54,94,.08) !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-}
-.project-card:hover,.about-stat:hover,.skill-item:hover,.contact-card:hover {
-  transform:translateY(-3px);
-}
-@media (min-width:769px) {
-  html { scroll-behavior:smooth; }
-  body { background-attachment:initial !important; }
-}
-@media (max-width:768px) {
-  html { scroll-behavior:smooth; }
-  body { background:transparent !important; }
-  .mobile-section { background:rgba(255,255,255,.20); }
-  .mobile-vision-box {
-    background:linear-gradient(135deg,#0647c4,#2878e5) !important;
-    color:#fff !important;
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto !important; }
-  *,*::before,*::after { animation:none !important; transition:none !important; }
-}
-
-  
-
-
-/* === CLEAN FIXED BACKDROP + SUBTLE MICRO ORBS === */
-html, body {
-  background:transparent !important;
-  background-color:#e8f2ff !important;
-  background-attachment:initial !important;
-}
-html {
-  min-height:100%;
-  scroll-behavior:smooth;
-  overscroll-behavior-y:contain;
-}
-body {
-  min-height:100%;
-  position:relative;
-  isolation:isolate;
-}
-/* The only page backdrop: fixed to the viewport, never attached to document scroll. */
-.bg-lights {
-  position:fixed !important;
-  inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  z-index:-1 !important;
-  pointer-events:none !important;
-  overflow:hidden !important;
-  opacity:1 !important;
-  background:
-    radial-gradient(ellipse at 14% 12%,rgba(193,226,250,.55) 0%,transparent 44%),
-    radial-gradient(ellipse at 86% 24%,rgba(220,216,248,.52) 0%,transparent 42%),
-    linear-gradient(135deg,#edf7ff 0%,#e4efff 54%,#ecebfa 100%) !important;
-}
-.bg-lights .orb { display:none !important; }
-/* Disable the legacy oversized particle layer; only the refined micro-orbs remain. */
-.particles { display:none !important; }
-/* Keep section surfaces transparent so the exact same backdrop remains visible throughout. */
-#home,#about,#projects,#skills,#contact,
-.mobile-section,.mobile-hero,.mobile-photo-section {
-  background:transparent !important;
-  background-color:transparent !important;
-  backdrop-filter:none !important;
-  -webkit-backdrop-filter:none !important;
-}
-/* Small, low-contrast blue particles: ambient detail, not foreground decoration. */
-.ambient-balls {
-  position:fixed !important;
-  inset:0 !important;
-  width:100vw !important;
-  height:100vh !important;
-  z-index:0 !important;
-  overflow:hidden !important;
-  pointer-events:none !important;
-  contain:strict;
-}
-.ambient-ball {
-  position:absolute;
-  left:var(--x);
-  top:var(--y);
-  width:var(--size);
-  height:var(--size);
-  border-radius:50%;
-  opacity:var(--alpha);
-  background:radial-gradient(circle at 30% 25%,#8fc8f5 0%,#245f9b 45%,#123c6c 100%);
-  box-shadow:0 0 4px rgba(22,75,126,.18);
-  animation:blueOrbDrift var(--duration) ease-in-out var(--delay) infinite alternate;
-  will-change:transform;
-}
-@keyframes blueOrbDrift {
-  0% { transform:translate3d(0,0,0); }
-  50% { transform:translate3d(var(--drift),-7px,0); }
-  100% { transform:translate3d(calc(var(--drift) * -.55),8px,0); }
-}
-/* Content stays above the subtle particles. */
-nav { z-index:1000 !important; }
-.container,section,.mobile-section,footer,.mobile-footer { position:relative; z-index:2; }
-footer,.mobile-footer {
-  background:#17365e !important;
-  background-image:linear-gradient(135deg,#17365e,#214a78) !important;
-  color:#fff !important;
-  isolation:isolate;
-}
-.footer-brand,.footer-col h4,.footer-tagline,
-.footer-nav-list a,.footer-bottom,
-.mobile-footer-brand,.mobile-footer-tagline,.mobile-footer-bottom {
-  color:#fff !important;
-}
-.footer-tagline,.footer-nav-list a { opacity:.9; }
-.footer-bottom,.mobile-footer-bottom { opacity:.82; }
-@media (prefers-reduced-motion:reduce) {
-  .ambient-ball { animation:none !important; }
-}
-
-  </style>
+</style>
 </head>
 <body>
 
@@ -982,8 +787,7 @@ footer,.mobile-footer {
     <div class="orb orb-3"></div>
   </div>
 
-  <div class="particles" id="particles" aria-hidden="true"></div>
-  <div class="ambient-balls" id="ambientBalls" aria-hidden="true"></div>
+  <div class="particles" id="particles"></div>
 
   <nav id="navbar">
     <div class="container nav-inner">
@@ -1307,60 +1111,6 @@ footer,.mobile-footer {
       });
     }
 
-
-
-
-    // Small, restrained navy-blue particles floating on the fixed viewport layer.
-    const ambientBalls = document.getElementById('ambientBalls');
-    function buildAmbientBalls() {
-      if (!ambientBalls) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        ambientBalls.replaceChildren();
-        return;
-      }
-      const count = window.innerWidth < 768 ? 14 : 26;
-      ambientBalls.replaceChildren();
-      for (let i = 0; i < count; i++) {
-        const ball = document.createElement('span');
-        ball.className = 'ambient-ball';
-        ball.style.setProperty('--x', (Math.random() * 98) + '%');
-        ball.style.setProperty('--y', (Math.random() * 96) + '%');
-        ball.style.setProperty('--size', (Math.random() * 2.6 + 2.2) + 'px');
-        ball.style.setProperty('--duration', (Math.random() * 12 + 18) + 's');
-        ball.style.setProperty('--delay', (-Math.random() * 28) + 's');
-        ball.style.setProperty('--drift', (Math.random() * 22 - 11) + 'px');
-        ball.style.setProperty('--alpha', (Math.random() * .22 + .22).toFixed(2));
-        ambientBalls.appendChild(ball);
-      }
-    }
-    buildAmbientBalls();
-
-    // Water ripple interaction remains enabled for taps and clicks.
-    document.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button > 0) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const burst = document.createElement('span');
-      burst.className = 'ripple-burst';
-      burst.style.setProperty('--px', event.clientX + 'px');
-      burst.style.setProperty('--py', event.clientY + 'px');
-      for (let i = 0; i < 4; i++) {
-        const ring = document.createElement('span');
-        ring.className = 'ripple-ring';
-        burst.appendChild(ring);
-      }
-      const shine = document.createElement('span');
-      shine.className = 'ripple-shine';
-      burst.appendChild(shine);
-      for (let i = 0; i < 5; i++) {
-        const drop = document.createElement('span');
-        drop.className = 'ripple-drop';
-        drop.style.setProperty('--angle', (i * 72 + Math.random() * 18) + 'deg');
-        burst.appendChild(drop);
-      }
-      document.body.appendChild(burst);
-      window.setTimeout(() => burst.remove(), 1500);
-    }, { passive:true });
-
     // BALLS — FULL PAGE, continuously moving on all devices
     const particlesContainer = document.getElementById('particles');
     function createParticles() {
@@ -1380,7 +1130,7 @@ footer,.mobile-footer {
         particlesContainer.appendChild(p);
       }
     }
-    // Decorative particles disabled for stable, low-overhead scrolling.
+    createParticles();
 
     // 3D PHOTO TILT (desktop + tablet)
     const photoWrap = document.getElementById('photoWrap');
@@ -1504,13 +1254,18 @@ footer,.mobile-footer {
     // Do not intercept touchmove: preserve native momentum scrolling. CSS overscroll-behavior handles page boundaries.
     // Keep native touch scrolling and browser gestures; do not cancel touchend.
 
-    // Keep normal browser interactions available: text selection, copy and context menu.
+    // BLOCK COPY/CUT/CONTEXTMENU
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => e.preventDefault());
+    document.addEventListener('cut', e => e.preventDefault());
+    document.addEventListener('selectstart', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
 
     // RESIZE
     let resizeTimeout;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(buildAmbientBalls, 300);
+      resizeTimeout = setTimeout(createParticles, 300);
     });
   </script>
 </body>
