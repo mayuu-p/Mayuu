@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mayuu-p.github.io/Mayuu/sitemap.xml
