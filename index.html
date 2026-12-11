@@ -11,6 +11,9 @@
   <meta property="og:title" content="Mayur Pisal | Independent Builder" />
   <meta property="og:description" content="Mayur Pisal — Independent Builder, software development and technology projects." />
   <meta property="og:url" content="https://mayuu-p.github.io/Mayuu/" />
+  <meta property="og:image" content="https://mayuu-p.github.io/Mayuu/Mayuu.jpg" />
+  <meta property="og:image:alt" content="Mayur Pisal profile photo" />
+  <meta name="twitter:image" content="https://mayuu-p.github.io/Mayuu/Mayuu.jpg" />
   <meta property="og:site_name" content="Mayur Pisal" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Mayur Pisal | Independent Builder" />
@@ -22,6 +25,7 @@
     "name": "Mayur Pisal",
     "alternateName": ["Mayuu", "Mayou"],
     "url": "https://mayuu-p.github.io/Mayuu/",
+    "image": "https://mayuu-p.github.io/Mayuu/Mayuu.jpg",
     "sameAs": ["https://github.com/mayuu-p"],
     "jobTitle": "Independent Builder",
     "description": "Software developer and cybersecurity enthusiast building web applications and learning ethical security practices.",
@@ -157,6 +161,7 @@
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: flex-start; position: relative; z-index: 1; width: 100%; padding-top: 20px; padding-bottom: 40px; }
     .hero-photo-wrap { position: relative; display: flex; justify-content: center; align-items: flex-start; margin-top: -280px; perspective: 1500px; }
     .hero-photo-wrap img { position: relative; z-index: 2; width: 100%; max-width: 900px; height: auto; filter: drop-shadow(0 30px 50px rgba(16, 46, 105, 0.4)); transition: transform 0.3s ease-out; transform-style: preserve-3d; animation: photoFloat 6s ease-in-out infinite; }
+    .hero-photo-caption { max-width: 560px; margin: 18px auto 0; padding: 0 18px; text-align: center; color: var(--navy); font-size: 1rem; line-height: 1.75; font-weight: 500; }
     @keyframes photoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     .hero-text { padding-right: 20px; padding-top: 100px; }
     .hero-eyebrow { display: inline-block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bright); font-weight: 700; padding: 6px 16px; background: rgba(40, 120, 229, 0.1); border-radius: 20px; margin-bottom: 20px; }
@@ -1112,6 +1117,7 @@ nav { position:fixed !important; z-index:1000 !important; }
       </div>
       <div class="hero-photo-wrap reveal" id="photoWrap">
         <img src="Mayuu.jpg" alt="Mayur Pisal" loading="eager" id="heroPhoto" />
+        <p class="hero-photo-caption">I'm Mayur Pisal, a student and independent builder exploring cybersecurity, software development, Linux, cloud technology, and practical technology projects.</p>
       </div>
     </div>
 
